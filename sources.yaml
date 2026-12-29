@@ -1,0 +1,260 @@
+# Enterprise AI Radar - 固定信源配置表（01-26）
+version: "1.0"
+baseline_date: "2026-12-28"
+
+# 抓取与筛选全局默认参数
+defaults:
+  lookback_mode: "incremental"   # 仅抓取 published_at > state.json 中的 last_run_date
+  language_output: "zh-CN"       # 标题与摘要统一输出中文
+  topics:
+    - "AI 在企业中的应用"
+    - "企业 AI 落地案例"
+    - "企业未来管理模式与组织变革"
+    - "企业 AI 最佳实践"
+
+sources:
+  # =========================
+  # Tier 1：美方核心（01–09）
+  # =========================
+  - id: "01"
+    name: "Anthropic Research"
+    region: "US"
+    tier: 1
+    category: "official_research"
+    focus: "官方研究与组织影响报告"
+    url: "https://www.anthropic.com/research/"
+    fetch_method: "html_or_search"
+
+  - id: "02"
+    name: "Anthropic Resources"
+    region: "US"
+    tier: 1
+    category: "enterprise_guide"
+    focus: "企业转型指南与年度报告库"
+    url: "https://resources.anthropic.com/"
+    fetch_method: "html_or_search"
+
+  - id: "03"
+    name: "Claude by Anthropic Guides"
+    region: "US"
+    tier: 1
+    category: "industry_playbook"
+    focus: "分行业落地手册（法律、零售、生命科学、安全等）"
+    url: "https://claude.com/resources/guides"
+    fetch_method: "html_or_search"
+
+  - id: "04"
+    name: "OpenAI Index"
+    region: "US"
+    tier: 1
+    category: "official_research"
+    focus: "核心研究与趋势报告（Index）"
+    url: "https://openai.com/index/"
+    fetch_method: "rss_or_search"
+
+  - id: "05"
+    name: "OpenAI Business Learn"
+    region: "US"
+    tier: 1
+    category: "enterprise_guide"
+    focus: "企业学习中心与落地指南"
+    url: "https://openai.com/business/learn/"
+    fetch_method: "html_or_search"
+
+  - id: "06"
+    name: "OpenAI Academy"
+    region: "US"
+    tier: 1
+    category: "workflow_enablement"
+    focus: "课程与团队工作流"
+    url: "https://openai.com/academy/"
+    fetch_method: "html_or_search"
+
+  - id: "07"
+    name: "Google Cloud Blog"
+    region: "US"
+    tier: 1
+    category: "engineering_blog"
+    focus: "官方技术博客与架构深潜"
+    url: "https://cloud.google.com/blog"
+    fetch_method: "rss_or_search"
+
+  - id: "08"
+    name: "Google Cloud Customers"
+    region: "US"
+    tier: 1
+    category: "case_study"
+    focus: "企业客户实战案例库"
+    url: "https://cloud.google.com/customers"
+    fetch_method: "html_or_search"
+
+  - id: "09"
+    name: "Google Cloud Blog - Customers"
+    region: "US"
+    tier: 1
+    category: "case_study"
+    focus: "客户案例博客专题"
+    url: "https://cloud.google.com/blog/topics/customers"
+    fetch_method: "rss_or_search"
+
+  # =========================
+  # Tier 2：美方补充（10–17）
+  # =========================
+  - id: "10"
+    name: "Microsoft WorkLab"
+    region: "US"
+    tier: 2
+    category: "org_research"
+    focus: "WorkLab / 工作趋势指数"
+    url: "https://www.microsoft.com/en-us/worklab"
+    fetch_method: "html_or_search"
+
+  - id: "11"
+    name: "AWS Architecture Blog"
+    region: "US"
+    tier: 2
+    category: "engineering_blog"
+    focus: "架构博客（企业云与 Agent 落地）"
+    url: "https://aws.amazon.com/blogs/architecture/"
+    fetch_method: "rss_or_search"
+
+  - id: "12"
+    name: "Hugging Face Blog"
+    region: "US"
+    tier: 2
+    category: "engineering_blog"
+    focus: "开源模型与工程实践博客"
+    url: "https://huggingface.co/blog"
+    fetch_method: "rss_or_search"
+
+  - id: "13"
+    name: "LangChain Blog"
+    region: "US"
+    tier: 2
+    category: "engineering_blog"
+    focus: "Agent 工程与评估博客"
+    url: "https://blog.langchain.dev/"
+    fetch_method: "rss_or_search"
+
+  - id: "14"
+    name: "McKinsey QuantumBlack"
+    region: "US"
+    tier: 2
+    category: "consulting_insight"
+    focus: "QuantumBlack AI 洞察与报告"
+    url: "https://www.mckinsey.com/capabilities/quantumblack/our-insights"
+    fetch_method: "html_or_search"
+
+  - id: "15"
+    name: "BCG Publications"
+    region: "US"
+    tier: 2
+    category: "consulting_insight"
+    focus: "亨德森智库（组织与战略转型）"
+    url: "https://www.bcg.com/publications"
+    fetch_method: "html_or_search"
+
+  - id: "16"
+    name: "Stanford HAI"
+    region: "US"
+    tier: 2
+    category: "academic_research"
+    focus: "学术与产业年度报告"
+    url: "https://hai.stanford.edu/"
+    fetch_method: "html_or_search"
+
+  - id: "17"
+    name: "MIT Sloan Management Review"
+    region: "US"
+    tier: 2
+    category: "management_insight"
+    focus: "管理视角与企业 AI 采纳"
+    url: "https://sloanreview.mit.edu/"
+    fetch_method: "rss_or_search"
+
+  # =========================
+  # Tier 1：中方核心（18–22）
+  # =========================
+  - id: "18"
+    name: "腾讯云开发者社区"
+    region: "CN"
+    tier: 1
+    category: "engineering_community"
+    focus: "开发者社区与行业实践"
+    url: "https://cloud.tencent.com/developer"
+    fetch_method: "search"
+
+  - id: "19"
+    name: "腾讯研究院"
+    region: "CN"
+    tier: 1
+    category: "think_tank"
+    focus: "产业趋势与政策/组织研究"
+    url: "https://www.tisi.org/"
+    fetch_method: "html_or_search"
+
+  - id: "20"
+    name: "阿里云开发者社区"
+    region: "CN"
+    tier: 1
+    category: "engineering_community"
+    focus: "开发者社区与大模型工程博客"
+    url: "https://developer.aliyun.com/"
+    fetch_method: "search"
+
+  - id: "21"
+    name: "阿里云（企业数字化与白皮书）"
+    region: "CN"
+    tier: 1
+    category: "enterprise_guide"
+    focus: "企业数字化与白皮书"
+    url: "https://www.alibabacloud.com/zh/"
+    fetch_method: "search"
+
+  - id: "22"
+    name: "火山引擎（字节跳动）"
+    region: "CN"
+    tier: 1
+    category: "enterprise_solution"
+    focus: "大模型与企业落地解决方案"
+    url: "https://www.volcengine.com/"
+    fetch_method: "search"
+
+  # =========================
+  # Tier 2：中方补充（23–26）
+  # =========================
+  - id: "23"
+    name: "百度智能云"
+    region: "CN"
+    tier: 2
+    category: "enterprise_solution"
+    focus: "千帆平台与行业实践"
+    url: "https://cloud.baidu.com/"
+    fetch_method: "search"
+
+  - id: "24"
+    name: "36氪"
+    region: "CN"
+    tier: 2
+    category: "business_media"
+    focus: "大厂商业化与企业转型报道"
+    url: "https://36kr.com/"
+    fetch_method: "rss_or_search"
+
+  - id: "25"
+    name: "晚点 LatePost"
+    region: "CN"
+    tier: 2
+    category: "deep_reporting"
+    focus: "大厂组织调整与一线复盘"
+    url: "https://www.latepost.com/"
+    fetch_method: "search"
+
+  - id: "26"
+    name: "InfoQ 中国"
+    region: "CN"
+    tier: 2
+    category: "engineering_media"
+    focus: "架构师视角与真实落地复盘"
+    url: "https://www.infoq.cn/"
+    fetch_method: "rss_or_search"
