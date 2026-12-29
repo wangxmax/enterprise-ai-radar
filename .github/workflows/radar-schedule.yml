@@ -1,0 +1,14 @@
+name: Enterprise AI Radar
+
+on:
+  schedule:
+    - cron: '0 1 * * 1'   # 每周一 UTC 01:00 = 北京时间 09:00
+  workflow_dispatch:
+
+jobs:
+  run-radar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Radar Placeholder
+        run: echo "在此处接入你的抓取脚本或 API 调用，读取 SKILL.md 与 state.json"
